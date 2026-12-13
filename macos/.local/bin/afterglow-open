@@ -1,8 +1,13 @@
 #!/bin/sh
-# afterglow-open — alt+m (skhd): go to the tmux window running Afterglow, starting it
-# if it isn't running, then bring kitty forward. Like Super+M on Omarchy.
+# afterglow-open — alt+m (skhd): go to Afterglow, then bring kitty forward. Like Super+M
+# on Omarchy. Prefers the home desk's Afterglow pane (home-desk); otherwise goes to the
+# tmux window running Afterglow, starting it if it isn't running.
 tmux=/opt/homebrew/bin/tmux
-if "$tmux" has-session 2>/dev/null; then
+pane=$("$tmux" list-panes -a -F '#{pane_id} #{@role}' 2>/dev/null | awk '$2 == "music" { print $1; exit }')
+if [ -n "$pane" ]; then
+    "$tmux" select-window -t "$pane"
+    "$tmux" select-pane -t "$pane"
+elif "$tmux" has-session 2>/dev/null; then
     "$tmux" new-window -S -n afterglow "$HOME/.local/bin/afterglow"
 else
     "$tmux" new-session -d -s main -n afterglow "$HOME/.local/bin/afterglow"

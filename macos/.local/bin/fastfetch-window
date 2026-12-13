@@ -1,0 +1,61 @@
+#!/opt/homebrew/bin/bash
+# fastfetch-window — fastfetch drawn centred in its pane, redrawn when the pane is
+# resized; Escape closes it. Mac port of the Omarchy script (there it also opens its
+# own floating window; here it's the bottom-left pane of the home desk).
+# If the pane is shorter than the vine logo, it draws without the logo.
+
+logo=$HOME/.config/fastfetch/logo.txt
+
+# fastfetch lines its values up with absolute column jumps (ESC[nG), so pad each line
+# on the left and shift those jumps by the same amount; blank lines around the output
+# are trimmed and the rest centred vertically.
+draw() {
+  local opts=()
+  (( $(tput lines) < $(wc -l < "$logo") )) && opts=(--logo none)
+  clear
+  fastfetch --pipe false "${opts[@]}" | python3 -I -c '
+import re, shutil, sys, unicodedata
+cols, rows = shutil.get_terminal_size()
+lines = sys.stdin.read().split("\n")
+TOKEN = re.compile(r"\x1b\[(\d*)G|\x1b\[[0-9;?]*[A-Za-z]|.", re.S)
+def width(line):
+    col = end = 0
+    for m in TOKEN.finditer(line):
+        t = m.group(0)
+        if m.group(1) is not None:
+            col = max(0, int(m.group(1) or 1) - 1)
+        elif t.startswith("\x1b"):
+            continue
+        else:
+            col += 2 if unicodedata.east_asian_width(t) in "WF" else 1
+            if not t.isspace():
+                end = max(end, col)
+    return end
+seen = [width(l) for l in lines]
+first = next((i for i, w in enumerate(seen) if w), 0)
+last = max((i for i, w in enumerate(seen) if w), default=0)
+body = lines[first:last + 1]
+pad = max(0, (cols - max(seen, default=0)) // 2)
+top = max(0, (rows - len(body)) // 2)
+shift = lambda m: "\x1b[%dG" % (int(m.group(1) or 1) + pad)
+out = ["" for _ in range(top)]
+out += [" " * pad + re.sub(r"\x1b\[(\d*)G", shift, l) for l in body]
+sys.stdout.write("\x1b[?7l" + "\n".join(out) + "\x1b[m")
+sys.stdout.flush()
+'
+}
+
+printf '\e[?25l'                 # hide the cursor
+trap 'printf "\e[?25h\e[?7h"' EXIT
+trap draw WINCH                  # redraw when the pane is resized
+
+draw
+while :; do
+  # Wait for a key; a timeout just loops (lets the WINCH redraw run).
+  IFS= read -rsn1 -t 1 key || continue
+  if [[ $key == $'\e' ]]; then
+    # Arrow/function keys also start with Escape, followed by more bytes.
+    IFS= read -rsn5 -t 0.05 rest
+    [[ -z $rest ]] && exit 0
+  fi
+done
