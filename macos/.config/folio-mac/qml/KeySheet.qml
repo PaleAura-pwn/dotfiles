@@ -22,7 +22,7 @@ Window {
         },
         {
             name: "after ctrl space",
-            rows: [["|   -", "Split across, split down"], ["c", "A new window"], ["x", "Close the pane"], ["z", "Fill with the pane"], ["h j k l", "Grow it that way, shifted"], ["<   >", "Move the window left, right"], ["w", "Every window"], ["o", "Sessions"], ["l", "The last session"], ["h", "The home desk"], ["s", "A scratch shell, and back"], ["n", "Notes"], ["g   e", "Lazygit, files"], ["b   f", "Btop, fastfetch"], ["ctrl s   ctrl r", "Keep the sessions, bring them back"], ["r", "Read the config again"]]
+            rows: [["|   -", "Split across, split down"], ["c", "A new window"], ["x", "Close the pane"], ["z", "Fill with the pane"], ["h j k l", "Grow it that way, shifted"], ["<   >", "Move the window left, right"], ["w", "Every window"], ["o", "Sessions"], ["l", "The last session"], ["h", "The home desk"], ["v", "The vim desk"], ["s", "A scratch shell, and back"], ["n", "Notes"], ["g   e", "Lazygit, files"], ["b   f", "Btop, fastfetch"], ["ctrl s   ctrl r", "Keep the sessions, bring them back"], ["r", "Read the config again"]]
         },
         {
             name: "the top line",

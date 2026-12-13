@@ -1,0 +1,82 @@
+#!/opt/homebrew/bin/bash
+# vim-desk — tmux window 2 as the vim desk: a terminal top-left (for anything,
+# Claude Code included), lazygit under it, Neovim on the right; half and half.
+#
+#   vim-desk [session] [dir]     nvim and lazygit start in dir (default ~/.dotfiles)
+#
+# If window 2 is already the vim desk it just goes there, reopening missing panes.
+# Whatever runs alone in window 2 is kept as the top-left terminal; a window 2 with
+# several panes that isn't the vim desk is moved to a free number first. Nothing is
+# killed. nvim and lazygit drop to a shell in their folder when they quit.
+set -euo pipefail
+
+tmux=/opt/homebrew/bin/tmux
+desk=2
+shell=${SHELL:-/bin/zsh}
+
+session=${1:-$("$tmux" display -p '#S' 2>/dev/null || echo main)}
+dir=${2:-$HOME/.dotfiles}
+"$tmux" has-session -t "$session" 2>/dev/null || "$tmux" new-session -d -s "$session"
+w="$session:$desk"
+
+editor_cmd="/opt/homebrew/bin/nvim; exec $shell -l"
+git_cmd="/opt/homebrew/bin/lazygit; exec $shell -l"
+
+pane_with() {  # pane_with ROLE -> pane id in the vim desk carrying @role ROLE
+    "$tmux" list-panes -t "$w" -F '#{pane_id} #{@role}' 2>/dev/null | awk -v r="$1" '$2 == r { print $1; exit }'
+}
+
+free_index() {
+    local i=3
+    while "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$i"; do i=$((i + 1)); done
+    echo "$i"
+}
+
+if "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$desk" \
+    && [[ $("$tmux" show -wqv -t "$w" @vim-desk) != 1 ]]; then
+    panes=$("$tmux" list-panes -t "$w" -F '#{pane_id}')
+    if [[ $(wc -l <<< "$panes") -eq 1 ]]; then
+        "$tmux" set -p -t "$panes" @role shell          # keep it as the top-left terminal
+    else
+        "$tmux" move-window -s "$w" -t "$session:$(free_index)"
+    fi
+fi
+
+if ! "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$desk"; then
+    "$tmux" new-window -d -t "$w" -c "$HOME"
+    "$tmux" set -p -t "$w" @role shell
+fi
+"$tmux" set -w -t "$w" @vim-desk 1
+"$tmux" rename-window -t "$w" vim
+
+shell_pane=$(pane_with shell)
+if [[ -z $shell_pane ]]; then
+    # The terminal is gone: reopen it above lazygit, or as the left column.
+    if [[ -n $(pane_with git) ]]; then
+        shell_pane=$("$tmux" split-window -d -b -v -t "$(pane_with git)" -c "$HOME" -P -F '#{pane_id}')
+    else
+        shell_pane=$("$tmux" split-window -d -b -h -t "$(pane_with editor)" -c "$HOME" -P -F '#{pane_id}')
+    fi
+    "$tmux" set -p -t "$shell_pane" @role shell
+fi
+
+editor=$(pane_with editor)
+if [[ -z $editor ]]; then
+    editor=$("$tmux" split-window -d -h -l 50% -f -t "$shell_pane" -c "$dir" -P -F '#{pane_id}' "$editor_cmd")
+    "$tmux" set -p -t "$editor" @role editor
+fi
+
+git=$(pane_with git)
+if [[ -z $git ]]; then
+    git=$("$tmux" split-window -d -v -l 50% -t "$shell_pane" -c "$dir" -P -F '#{pane_id}' "$git_cmd")
+    "$tmux" set -p -t "$git" @role git
+fi
+
+# Half and half both ways.
+width=$("$tmux" display -p -t "$w" '#{window_width}')
+height=$("$tmux" display -p -t "$w" '#{window_height}')
+"$tmux" resize-pane -t "$shell_pane" -x $(( (width - 1) / 2 ))
+"$tmux" resize-pane -t "$git" -y $(( height / 2 ))
+
+"$tmux" select-window -t "$w"
+"$tmux" select-pane -t "$shell_pane"

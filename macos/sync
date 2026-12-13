@@ -18,6 +18,7 @@ files=(
     .config/afterglow/folio.toml
     .local/bin/afterglow-open
     .local/bin/home-desk
+    .local/bin/vim-desk
     .local/bin/fastfetch-window
     .config/starship.toml
     .config/nvim/lua/plugins/tmux-navigator.lua
