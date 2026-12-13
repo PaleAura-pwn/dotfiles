@@ -20,3 +20,6 @@ alt - v : yabai -m window --toggle float --grid 4:4:1:1:2:2
 alt - f : yabai -m window --toggle zoom-fullscreen
 alt - e : yabai -m space --balance
 alt - r : yabai -m space --rotate 90
+
+# Show the (auto-hidden) macOS menu bar and focus it — arrows to browse, Esc to dismiss
+alt - m : osascript -e 'tell application "System Events" to key code 120 using control down'
