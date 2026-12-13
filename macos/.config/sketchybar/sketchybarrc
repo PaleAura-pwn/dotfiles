@@ -4,9 +4,9 @@ CONFIG_DIR="$HOME/.config/sketchybar"
 PLUGINS="$CONFIG_DIR/plugins"
 source "$CONFIG_DIR/colors.sh"
 
-# Transparent strip over the wallpaper, like folio. Height matches the notch.
+# Solid folio black (transparent like folio is unreadable on light wallpapers). Height matches the notch.
 sketchybar --bar height=38 \
-                 color=$TRANSPARENT \
+                 color=$BG \
                  position=top \
                  sticky=on \
                  padding_left=36 \
@@ -34,7 +34,7 @@ sketchybar --add item who left \
            --set who_title label.color=$DIM label.max_chars=40 scroll_texts=off
 
 # ── desks, packed left of the notch (folio's notch-aware layout) ──
-for i in $(seq 1 9); do
+for i in $(seq 9 -1 1); do   # q side lays out right-to-left
   sketchybar --add item desk.$i q \
              --set desk.$i drawing=off \
                            padding_left=19 padding_right=19 \
