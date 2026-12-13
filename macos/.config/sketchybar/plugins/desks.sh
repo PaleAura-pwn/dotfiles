@@ -20,7 +20,7 @@ tl=${#title}; (( tl > TITLE_MAX )) && tl=$TITLE_MAX
 
 # right group width, from what's on the bar now
 lab() { sketchybar --query "$1" 2>/dev/null | jq -r 'if .geometry.drawing == "on" then .label.value else "" end'; }
-mt=$(lab media.title); right=$(( $(cw ${#mt}) + $(cw "$(lab clock | wc -m)") + $(cw "$(lab volume | wc -m)") + 52 ))
+mt=$(lab media.title); right=$(( $(cw ${#mt}) + $(cw "$(lab clock | wc -m)") + $(cw "$(lab volume | wc -m)") + $(cw "$(lab battery | wc -m)") + $(cw "$(lab net | wc -m)") + 104 ))
 [ -n "$mt" ] && right=$(( right + 46 ))
 notch_left=$(( (W - NOTCH) / 2 )); notch_right=$(( (W + NOTCH) / 2 ))
 room_e=$(( W - EDGE - right - GAP - notch_right - GAP ))

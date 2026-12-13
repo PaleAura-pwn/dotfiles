@@ -7,7 +7,7 @@ Install:
 
 ```sh
 brew install --cask kitty font-fantasque-sans-mono font-jetbrains-mono-nerd-font
-brew install tmux sesh zoxide yazi btop starship eza bat fzf lazygit fastfetch yabai skhd felixkratz/formulae/borders felixkratz/formulae/sketchybar media-control
+brew install tmux sesh zoxide yazi btop starship eza bat fzf lazygit fastfetch yabai skhd felixkratz/formulae/borders felixkratz/formulae/sketchybar media-control blueutil
 ```
 
 Copy everything in `macos/` into `~` (same paths). `./macos/sync` copies live → repo.

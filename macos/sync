@@ -18,6 +18,9 @@ files=(
     .config/sketchybar/plugins/clock.sh
     .config/sketchybar/plugins/volume.sh
     .config/sketchybar/plugins/media.sh
+    .config/sketchybar/plugins/battery.sh
+    .config/sketchybar/plugins/net.sh
+    .config/sketchybar/plugins/net_action.sh
     .yabairc
     .skhdrc
 )
