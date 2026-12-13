@@ -9,6 +9,7 @@ files=(
     .config/sesh/sesh.toml
     .config/yazi/yazi.toml
     .config/yazi/theme.toml
+    .config/yazi/folio.tmTheme
     .config/fastfetch/config.jsonc
     .config/fastfetch/logo.txt
     .config/btop/btop.conf

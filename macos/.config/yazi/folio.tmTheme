@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- folio syntax colours for yazi's code previews: only the rice's greys and its one red. -->
+<plist version="1.0">
+<dict>
+	<key>name</key><string>folio</string>
+	<key>settings</key>
+	<array>
+		<dict><key>settings</key><dict>
+			<key>background</key><string>#0d0d0e</string>
+			<key>foreground</key><string>#e6e1d5</string>
+			<key>caret</key><string>#e6e1d5</string>
+			<key>selection</key><string>#343330</string>
+			<key>lineHighlight</key><string>#1c1b1a</string>
+			<key>invisibles</key><string>#343330</string>
+		</dict></dict>
+		<dict><key>name</key><string>Comment</string><key>scope</key><string>comment, punctuation.definition.comment</string>
+			<key>settings</key><dict><key>foreground</key><string>#8b877d</string><key>fontStyle</key><string>italic</string></dict></dict>
+		<dict><key>name</key><string>String</string><key>scope</key><string>string, punctuation.definition.string</string>
+			<key>settings</key><dict><key>foreground</key><string>#c9c4b8</string></dict></dict>
+		<dict><key>name</key><string>Constant</string><key>scope</key><string>constant.numeric, constant.language, constant.character, constant.other</string>
+			<key>settings</key><dict><key>foreground</key><string>#ff4a2b</string></dict></dict>
+		<dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword, storage, keyword.operator.word</string>
+			<key>settings</key><dict><key>foreground</key><string>#e6e1d5</string><key>fontStyle</key><string>bold</string></dict></dict>
+		<dict><key>name</key><string>Operator, punctuation</string><key>scope</key><string>keyword.operator, punctuation</string>
+			<key>settings</key><dict><key>foreground</key><string>#8b877d</string></dict></dict>
+		<dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function, support.function, meta.function-call</string>
+			<key>settings</key><dict><key>foreground</key><string>#e6e1d5</string></dict></dict>
+		<dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class, storage.type</string>
+			<key>settings</key><dict><key>foreground</key><string>#d9d4c7</string></dict></dict>
+		<dict><key>name</key><string>Variable</string><key>scope</key><string>variable, variable.parameter, entity.name.tag, entity.other.attribute-name</string>
+			<key>settings</key><dict><key>foreground</key><string>#e6e1d5</string></dict></dict>
+		<dict><key>name</key><string>Markup heading</string><key>scope</key><string>markup.heading, entity.name.section</string>
+			<key>settings</key><dict><key>foreground</key><string>#ff4a2b</string><key>fontStyle</key><string>bold</string></dict></dict>
+		<dict><key>name</key><string>Markup</string><key>scope</key><string>markup.bold, markup.italic, markup.list, markup.quote, markup.raw</string>
+			<key>settings</key><dict><key>foreground</key><string>#c9c4b8</string></dict></dict>
+		<dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid</string>
+			<key>settings</key><dict><key>foreground</key><string>#ff4a2b</string></dict></dict>
+	</array>
+</dict>
+</plist>
