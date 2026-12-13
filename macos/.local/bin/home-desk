@@ -1,12 +1,13 @@
 #!/opt/homebrew/bin/bash
 # home-desk — tmux window 1 as the home desk, like Omarchy's home-desk: Afterglow on
-# top and btop below it on the left, a shell on the right, split half and half.
-# (Omarchy has fastfetch under Afterglow; the user wants btop here.)
+# top and btop below it on the left, yazi on the right, split half and half.
+# (Omarchy has fastfetch and a terminal; the user wants btop and yazi here.)
 #
 # If window 1 is already the home desk it just goes there, reopening missing panes.
 # An Afterglow already running alone in window 1 is kept as the top-left pane; any
 # other window 1 is moved to a free number first. Nothing is killed.
-# A pane drops to a shell when its program quits.
+# A pane drops to a shell when its program quits; quitting yazi leaves the shell in
+# the folder it was showing, like `y`.
 set -euo pipefail
 
 tmux=/opt/homebrew/bin/tmux
@@ -15,6 +16,7 @@ shell=${SHELL:-/bin/zsh}
 
 music_cmd="$HOME/.local/bin/afterglow; exec $shell -l"
 stats_cmd="/opt/homebrew/bin/btop; exec $shell -l"
+files_cmd='f=$(mktemp -t yazi-cwd); /opt/homebrew/bin/yazi --cwd-file="$f"; d=$(cat "$f"); rm -f "$f"; cd "${d:-$HOME}"; exec '"$shell"' -l'
 
 # The session to build in: the given one, the attached client's, or main.
 session=${1:-$("$tmux" display -p '#S' 2>/dev/null || echo main)}
@@ -63,15 +65,15 @@ if [[ -z $music ]]; then
     if [[ -n $stats ]]; then
         music=$("$tmux" split-window -d -b -v -t "$stats" -c "$HOME" -P -F '#{pane_id}' "$music_cmd")
     else
-        music=$("$tmux" split-window -d -b -h -t "$(pane_with term)" -c "$HOME" -P -F '#{pane_id}' "$music_cmd")
+        music=$("$tmux" split-window -d -b -h -t "$(pane_with files)" -c "$HOME" -P -F '#{pane_id}' "$music_cmd")
     fi
     "$tmux" set -p -t "$music" @role music
 fi
 
-term=$(pane_with term)
-if [[ -z $term ]]; then
-    term=$("$tmux" split-window -d -h -l 50% -f -t "$music" -c "$HOME" -P -F '#{pane_id}')
-    "$tmux" set -p -t "$term" @role term
+files=$(pane_with files)
+if [[ -z $files ]]; then
+    files=$("$tmux" split-window -d -h -l 50% -f -t "$music" -c "$HOME" -P -F '#{pane_id}' "$files_cmd")
+    "$tmux" set -p -t "$files" @role files
 fi
 
 stats=$(pane_with stats)
@@ -87,4 +89,4 @@ height=$("$tmux" display -p -t "$w" '#{window_height}')
 "$tmux" resize-pane -t "$stats" -y $(( height / 2 ))
 
 "$tmux" select-window -t "$w"
-"$tmux" select-pane -t "$term"
+"$tmux" select-pane -t "$files"
