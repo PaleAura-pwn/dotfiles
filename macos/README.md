@@ -33,3 +33,14 @@ Port of folio's `TopLine.qml`: focused app + title on the left, desks packed lef
 Departure Mono font: copy `.local/share/fonts/folio/DepartureMono-Regular.otf` to `~/Library/Fonts`.
 Hide the macOS menu bar: auto-hide it (`osascript -e 'tell application "System Events" to set autohide menu bar of dock preferences to true'`), and `.yabairc` sets `menubar_opacity 0.0` so it never reveals on hover.
 `brew services start sketchybar`.
+
+### Bottom bar (folio BottomLine: date + time, bottom-left)
+
+A second SketchyBar instance. SketchyBar names an instance after its executable, so:
+
+```sh
+mkdir -p ~/.local/bin && ln -sf /opt/homebrew/opt/sketchybar/bin/sketchybar ~/.local/bin/bottombar
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.user.sketchybar-bottom.plist
+```
+
+Talk to it with `bottombar --…` (plain `sketchybar` is the top bar). The plist hardcodes `/Users/afan`.

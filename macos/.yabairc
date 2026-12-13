@@ -28,7 +28,7 @@ yabai -m config mouse_action2 resize
 yabai -m config mouse_drop_action swap
 
 # SketchyBar (folio top line)
-yabai -m config external_bar all:38:0
+yabai -m config external_bar all:38:30
 yabai -m signal --add event=window_focused action="sketchybar --trigger window_change"
 yabai -m signal --add event=window_title_changed action="sketchybar --trigger window_change"
 # Native menu bar fully off (invisible + ignores the mouse), so overshooting SketchyBar doesn't reveal it

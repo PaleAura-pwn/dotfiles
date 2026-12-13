@@ -54,16 +54,14 @@ sketchybar --add item desks q \
            --set desks drawing=off updates=on script="$PLUGINS/desks.sh" \
            --subscribe desks space_change space_windows_change front_app_switched window_change display_change
 
-# ── right (added right-to-left): clock, battery, net menu, volume, media ──
+# ── right (added right-to-left): battery, net menu, volume, media ──
 POPUP=(popup.background.color=$BG popup.background.border_width=1
        popup.background.border_color=$FAINT popup.background.corner_radius=0
        popup.y_offset=6 popup.align=right)
 ROW=(padding_left=14 padding_right=14 label.padding_left=0 label.padding_right=0
      background.height=30 width=200)
 
-sketchybar --add item clock right \
-           --set clock update_freq=10 script="$PLUGINS/clock.sh" padding_left=26 \
-           --add item battery right \
+sketchybar --add item battery right \
            --set battery update_freq=60 script="$PLUGINS/battery.sh" padding_left=26 "${POPUP[@]}" \
            --subscribe battery power_source_change system_woke mouse.clicked mouse.exited.global \
            --add item battery.detail popup.battery \

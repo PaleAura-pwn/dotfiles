@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# folio bottom line (BottomLine.qml): date dim, time lit, bottom-left.
+# Second SketchyBar instance. SketchyBar names an instance after its executable, so this runs
+# through the symlink ~/.local/bin/bottombar -> sketchybar, and every command must go to `bottombar`.
+BB="$HOME/.local/bin/bottombar"
+source "$HOME/.config/sketchybar/colors.sh"
+
+$BB --bar height=30 color=$BG position=bottom sticky=on topmost=window \
+          padding_left=36 padding_right=36 display=main
+
+$BB --default updates=when_shown icon.drawing=off \
+              label.font="$FONT:Regular:13.0" label.color=$FG \
+              label.padding_left=0 label.padding_right=0 padding_left=0 padding_right=0
+
+$BB --add item date left \
+    --set date label.color=$DIM padding_right=18 update_freq=30 \
+          script="$BB --set date label=\"\$(date '+%a %-d %b' | tr a-z A-Z)\"" \
+    --add item time left \
+    --set time update_freq=1 \
+          script="$BB --set time label=\"\$(date '+%H:%M:%S')\""
+
+$BB --update

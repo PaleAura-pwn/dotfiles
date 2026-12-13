@@ -15,7 +15,8 @@ files=(
     .config/sketchybar/plugins/who.sh
     .config/sketchybar/plugins/desks.sh
     .config/sketchybar/plugins/desk_click.sh
-    .config/sketchybar/plugins/clock.sh
+    .config/sketchybar/bottomrc
+    Library/LaunchAgents/com.user.sketchybar-bottom.plist
     .config/sketchybar/plugins/volume.sh
     .config/sketchybar/plugins/media.sh
     .config/sketchybar/plugins/battery.sh
