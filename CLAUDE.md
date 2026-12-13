@@ -29,6 +29,7 @@ Fonts: Departure Mono (bars), Fantasque Sans Mono + JetBrainsMono Nerd Font (kit
 | top bar | `.config/sketchybar/sketchybarrc` + `plugins/` | port of folio `TopLine.qml` |
 | bottom bar | `.config/sketchybar/bottomrc` | date + time, bottom-left (folio `BottomLine.qml`) |
 | folio-mac | `.config/folio-mac/` (`main.py`, `qml/`), `.local/bin/folioctl`, `Library/LaunchAgents/com.user.folio-mac.plist` | Quickshell stand-in: PySide6 host running ported folio QML. See below |
+| nvim | `.config/nvim/` (LazyVim) | folio via aether (`lua/plugins/theme.lua`, palette copied from Omarchy's `themes/folio/colors.toml`, as Omarchy 4 generates it), transparent bg, plus Omarchy's lualine-transparent, black-hole dashboard, no news, no scroll animation, `relativenumber` and autoformat off. Omarchy's `remote_clipboard.lua` is Linux-only and not ported. Keep the palette in step if folio's `colors.toml` changes |
 | yazi | `.config/yazi/yazi.toml`, `theme.toml` | folio theme (monochrome + signal red), hidden files shown, size linemode |
 | shell | `~/.zshrc` (not tracked), `.config/starship.toml` | zoxide, starship, eza/bat aliases, `y` = yazi cd |
 
