@@ -61,11 +61,15 @@ Fonts: Departure Mono (bars), Fantasque Sans Mono + JetBrainsMono Nerd Font (kit
 
 ## Status / open threads
 
-- Top bar layout: the user confirmed it's fine (Dec 13). Don't ask again unless they raise it.
-- **Afterglow scope works (Dec 13):** System Audio Recording is granted to kitty, and `afterglow-tap` delivers real audio.
-- **Afterglow repo:** the macOS scope (`scope.py`, `tools/afterglow-tap/`, README note) is on branch `mac-scope`, pushed, **not merged**: the user chose not to merge it (Dec 13). Don't offer again; merge only if they ask. The clone is checked out on `mac-scope`, and the editable uv install runs from it.
-- Afterglow hasn't been run on the Mac by Claude (first run opens a Spotify login). `device_name = "Afan’s MacBook Pro"` is a guess; if it says the device isn't online, ask the user for the Spotify app's device name.
-- Later: port more folio pieces to folio-mac (`Media`/`Lyrics`, `Dial`, `Ask`, `Desktop`); the user parked this on Dec 13.
-- tmux: window 1 = home desk, window 2 = vim desk (Claude Code runs in its top-left pane), window 3 = notes desk.
-- yazi in a *detached* tmux session (tests) takes ~5 s to quit on `q`; attached it's instant. Wait for it when testing.
+Last session ended Dec 14, 2026; the user said "that's it for now". Done in it: kitty fills the screen; tmux (status, persistence, alt+N creates windows, popups, alt+y yazi); nvim, btop, yazi, fastfetch, Afterglow and the Obsidian app all in folio colours; folio-mac with the key sheet; the three tmux desks; solid wallpaper; faint borders.
+
+- **Preferences learned:** no colours outside the rice anywhere (check with `capture-pane -e`); quiet over loud (borders went accent → dim → faint); the user calls tmux windows "spaces"; build things around what's already running instead of restarting it.
+- tmux: window 1 = home desk (Afterglow, btop, yazi), window 2 = vim desk (Claude Code runs in its top-left pane), window 3 = notes desk, window 4 = a spare shell moved out of window 3.
+- Afterglow runs and plays on the Mac (the user had it going in window 1), so `device_name` works. Scope works (System Audio Recording granted to kitty). The macOS scope is on Afterglow branch `mac-scope`, pushed, **not merged**: the user chose not to (Dec 13). Don't offer again; merge only if they ask. The clone is on `mac-scope`, and the editable uv install runs from it.
+- Wallpaper: set to solid `#0d0d0e` only on the desk that was focused; unconfirmed whether the other macOS desks still show Bliss (fix: "Show on all Spaces" or run `folio-wallpaper` there).
+- Obsidian app: Folio theme + snippet installed, but nobody has looked at it yet. Ask how it looks.
+- Offered, not taken up (raise only if relevant): make the desks build themselves when kitty/tmux starts; point tmux prefix `n` (popup on `~/Documents/notes`) at the notes desk; make prefix `v` use the current folder; Afterglow's bars visualizer via cava's fifo input fed by `afterglow-tap`.
+- Parked by the user (Dec 13): port more folio pieces to folio-mac (`Media`/`Lyrics`, `Dial`, `Ask`, `Desktop`).
+- Top bar layout: the user confirmed it's fine (Dec 13). Don't ask for screenshots again unless they raise it.
+- yazi in a *detached* tmux session (tests) takes ~5 s to quit on `q`; attached it's instant. Wait for it when testing. Test desk scripts on a scratch session (with a stand-in for Afterglow, so a second copy doesn't grab playback) before touching `main`.
 - `~/dotfiles` (no dot) is an old Nov 8 manual backup, not this repo. Leave it alone.
