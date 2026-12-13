@@ -22,6 +22,7 @@ files=(
     .local/bin/notes-desk
     .local/bin/notes-edit
     .local/bin/obsidian-folio-sync
+    .local/bin/folio-wallpaper
     .config/obsidian-folio/folio.css
     .config/obsidian-folio/Folio/theme.css
     .config/obsidian-folio/Folio/manifest.json

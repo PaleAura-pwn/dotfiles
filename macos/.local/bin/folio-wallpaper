@@ -1,0 +1,28 @@
+#!/bin/sh
+# folio-wallpaper — set the desktop to solid folio bg (#0d0d0e) on every screen, so the
+# rounded window corners macOS draws show the same black as the rice, not a picture.
+# AppleScript's "set picture" silently does nothing on macOS 26, so this uses NSWorkspace
+# through folio-mac's PyObjC. It sets the current desk; run it on each desk unless
+# System Settings > Wallpaper > "Show on all Spaces" is on.
+exec "$HOME/.local/share/folio-mac/venv/bin/python" - <<'PY'
+import struct, zlib
+from pathlib import Path
+from AppKit import NSScreen, NSWorkspace
+from Foundation import NSURL
+
+png = Path.home() / ".local/share/folio/wallpaper-0d0d0e.png"
+if not png.exists():
+    png.parent.mkdir(parents=True, exist_ok=True)
+    w = h = 64
+    raw = b"".join(b"\x00" + bytes((0x0D, 0x0D, 0x0E)) * w for _ in range(h))
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    png.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                    + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+url = NSURL.fileURLWithPath_(str(png))
+workspace = NSWorkspace.sharedWorkspace()
+for screen in NSScreen.screens():
+    ok, error = workspace.setDesktopImageURL_forScreen_options_error_(url, screen, {}, None)
+    print(screen.localizedName(), "ok" if ok else error)
+PY

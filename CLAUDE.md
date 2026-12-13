@@ -10,6 +10,7 @@ Dotfiles for two machines:
 - **Never add `Co-Authored-By` or any Claude attribution to commits or PRs.** Commits are authored as the user, with plain messages.
 - Edit the **live** files in `~` first, then run `./macos/sync`, then commit and push. Never edit only the repo copy.
 - SIP is **enabled**. Don't suggest anything that needs the yabai scripting addition (space focus/create, window opacity) unless the user decides to turn SIP off.
+- macOS rounds every normal window's corners (no setting; only SIP-off injection hacks change it). The fix is `.local/bin/folio-wallpaper`: a solid `#0d0d0e` desktop so the corners blend in (the user agreed, Dec 14; previous wallpaper was `~/Downloads/windows-xp-bliss-…-hd-wallpaper.png`). AppleScript `set picture` silently does nothing on macOS 26; the script uses NSWorkspace via folio-mac's PyObjC, per desk.
 - Dock and menu bar both auto-hide. The native menu bar is fully disabled with `yabai -m config menubar_opacity 0.0` (works without SIP). Don't add shortcuts that reveal it: the user wants it never visible.
 
 ## Palette (folio, from `.config/quickshell/folio/Theme.qml`)
