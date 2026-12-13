@@ -35,7 +35,8 @@
     {
       "type": "command",
       "key": "  palette",
-      "text": "printf '\\033[37m●\\033[36m●\\033[35m●\\033[34m●\\033[33m●\\033[32m●\\033[90m●\\033[31m●'"
+      // folio: fg #e6e1d5, dim #8b877d, faint #343330, signal #ff4a2b
+      "text": "printf '\\033[38;2;230;225;213m●\\033[38;2;139;135;125m●\\033[38;2;52;51;48m●\\033[38;2;255;74;43m●'"
     },
     "break",
     { "type": "custom", "format": "\u001b[90mthis machine" },
