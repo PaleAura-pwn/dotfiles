@@ -28,6 +28,7 @@ Fonts: Departure Mono (bars), Fantasque Sans Mono + JetBrainsMono Nerd Font (kit
 | borders | started from `.yabairc` | |
 | top bar | `.config/sketchybar/sketchybarrc` + `plugins/` | port of folio `TopLine.qml` |
 | bottom bar | `.config/sketchybar/bottomrc` | date + time, bottom-left (folio `BottomLine.qml`) |
+| folio-mac | `.config/folio-mac/` (`main.py`, `qml/`), `.local/bin/folioctl`, `Library/LaunchAgents/com.user.folio-mac.plist` | Quickshell stand-in: PySide6 host running ported folio QML. See below |
 | shell | `~/.zshrc` (not tracked), `.config/starship.toml` | zoxide, starship, eza/bat aliases, `y` = yazi cd |
 
 ### SketchyBar details
@@ -39,6 +40,14 @@ Fonts: Departure Mono (bars), Fantasque Sans Mono + JetBrainsMono Nerd Font (kit
 - SSID needs `sudo ipconfig setverbose 1` (may need redoing after a reboot); otherwise it shows `CONNECTED`.
 - Desk click falls back to Mission Control `Ctrl+N` (needs those shortcuts enabled), since `yabai -m space --focus` needs SIP off.
 - Claude can't take screenshots (no Screen Recording permission), so ask the user for one to check layout.
+
+### folio-mac (Quickshell stand-in)
+
+- Quickshell needs Wayland, but Qt Quick runs on macOS, so folio's QML is ported piece by piece. `main.py` (PySide6 + PyObjC) loads `qml/shell.qml`, registers `ShellState` as the `FolioMac` singleton, and runs as an accessory app (no Dock icon; yabai ignores its windows).
+- Porting a piece: `PanelWindow` → `Window` (frameless, on top); `Quickshell.*` services → Python. Give the window an `objectName` in `shell.qml` and wrap it in `Overlay(...)` in `main.py`, which sizes it to the screen under the pointer, floats it above the bars on every Space, and gives focus back on close. PySide can't convert a QML window returned by `property()`; use `findChild(QQuickWindow, name)`.
+- Commands come over `~/.local/state/folio-mac/folio.sock`: `folioctl keys [on|off]`. skhd: `alt /` → key sheet.
+- venv: `~/.local/share/folio-mac/venv` (`pip install -r requirements.txt`). Fonts: Departure Mono, Newsreader (`brew install --cask font-newsreader`). Log: `/tmp/folio-mac.log`. Restart: `launchctl kickstart -k gui/$(id -u)/com.user.folio-mac`.
+- Ported: `KeySheet` (Mac bindings). Not portable: `Lock` (PAM lock screen), `Notices` (notification server), `TrayMenu` (menu bar extras). Candidates: `Media`/`Lyrics`, `Dial`, `Ask`, `Desktop`.
 
 ## Status / open threads
 

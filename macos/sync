@@ -24,6 +24,15 @@ files=(
     .config/sketchybar/plugins/net_action.sh
     .yabairc
     .skhdrc
+    .config/folio-mac/main.py
+    .config/folio-mac/requirements.txt
+    .config/folio-mac/qml/qmldir
+    .config/folio-mac/qml/shell.qml
+    .config/folio-mac/qml/Theme.qml
+    .config/folio-mac/qml/Small.qml
+    .config/folio-mac/qml/KeySheet.qml
+    .local/bin/folioctl
+    Library/LaunchAgents/com.user.folio-mac.plist
 )
 for f in "${files[@]}"; do
     mkdir -p "$(dirname "$f")"

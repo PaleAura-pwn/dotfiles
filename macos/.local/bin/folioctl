@@ -1,0 +1,4 @@
+#!/bin/sh
+# folioctl — send a command to folio-mac, e.g. `folioctl keys` (toggle the key sheet).
+sock="${XDG_STATE_HOME:-$HOME/.local/state}/folio-mac/folio.sock"
+printf '%s\n' "$*" | nc -U "$sock"
