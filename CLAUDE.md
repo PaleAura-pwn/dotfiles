@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+Dotfiles for two machines:
+
+- **Omarchy (Arch + Hyprland) PC**: everything outside `macos/`. The "folio" rice is a Quickshell shell (`.config/quickshell/folio`), ported from seg6/dotfiles. `./sync` copies live config → repo.
+- **MacBook Pro 14" M5 (Mac17,2), macOS 26 Tahoe, notch**: everything in `macos/`, at the same paths as under `~`. `./macos/sync` copies live config → repo; its `files=()` list is the source of truth for what's tracked. Omarchy/Asahi can't run on M5 bare metal yet (checked Dec 2026), so the Mac imitates folio instead.
+
+## Rules
+
+- **Never add `Co-Authored-By` or any Claude attribution to commits or PRs.** Commits are authored as the user, with plain messages.
+- Edit the **live** files in `~` first, then run `./macos/sync`, then commit and push. Never edit only the repo copy.
+- SIP is **enabled**. Don't suggest anything that needs the yabai scripting addition (space focus/create, window opacity) unless the user decides to turn SIP off.
+- Dock and menu bar both auto-hide. The native menu bar is fully disabled with `yabai -m config menubar_opacity 0.0` (works without SIP). Don't add shortcuts that reveal it: the user wants it never visible.
+
+## Palette (folio, from `.config/quickshell/folio/Theme.qml`)
+
+bg `#0d0d0e` · fg `#e6e1d5` · dim `#8b877d` · faint `#343330` · signal `#ff4a2b`.
+Fonts: Departure Mono (bars), Fantasque Sans Mono + JetBrainsMono Nerd Font (kitty). Bar text is UPPERCASE.
+
+## Mac stack
+
+| piece | config | notes |
+|---|---|---|
+| kitty | `.config/kitty/kitty.conf`, `folio-theme.conf` | every window runs `tmux new -A -s main` |
+| tmux | `.config/tmux/tmux.conf` | prefix `Ctrl+Space`; `Ctrl+hjkl` = panes + nvim splits (vim-tmux-navigator); `Alt+1-9` windows; popups: `o` sesh, `g` lazygit, `e` yazi, `b` btop, `f` fastfetch |
+| yabai | `.yabairc` | bsp, gaps 8, `external_bar all:38:30`, signals trigger `sketchybar --trigger window_change` |
+| skhd | `.skhdrc` | `alt` = WM modifier (alt-hjkl focus is taken here, so tmux uses Ctrl) |
+| borders | started from `.yabairc` | |
+| top bar | `.config/sketchybar/sketchybarrc` + `plugins/` | port of folio `TopLine.qml` |
+| bottom bar | `.config/sketchybar/bottomrc` | date + time, bottom-left (folio `BottomLine.qml`) |
+| shell | `~/.zshrc` (not tracked), `.config/starship.toml` | zoxide, starship, eza/bat aliases, `y` = yazi cd |
+
+### SketchyBar details
+
+- **Two instances.** SketchyBar names an instance after its executable. The top bar is `sketchybar` (brew service). The bottom bar runs via the symlink `~/.local/bin/bottombar` → sketchybar, launched by `Library/LaunchAgents/com.user.sketchybar-bottom.plist`. Bottom-bar commands **must** use `bottombar`: plain `sketchybar` hits the top bar. `BAR_NAME` does NOT select the instance.
+- **Notch layout** (`plugins/desks.sh`): desks pack into position `q` (left of the notch) and overflow to `e`. Widths are estimated with `CW=8.1`pt per char at 13pt. The window title (`who_title`) is hidden when it would push desks into the right-side items. `q` lays out right-to-left, so it uses `--reorder`. Its right-width estimate reads the labels of `media.title`, `volume`, `battery` and `net`: update it when adding right-side items.
+- Desk names: `desk-names.json` (fixed) or the most common app in the space with `+N`, or `HERE`.
+- Right side: media (`media-control`), volume (click mute / scroll ±2), `WIFI` (popup: Wi-Fi toggle, Bluetooth toggle via `blueutil`, settings), `BAT n` / `CHG n` (red ≤15%, popup with time left).
+- SSID needs `sudo ipconfig setverbose 1` (may need redoing after a reboot); otherwise it shows `CONNECTED`.
+- Desk click falls back to Mission Control `Ctrl+N` (needs those shortcuts enabled), since `yabai -m space --focus` needs SIP off.
+- Claude can't take screenshots (no Screen Recording permission), so ask the user for one to check layout.
+
+## Status / open threads
+
+- The user said the top bar was "kinda fucked" before the bottom bar existed. Unconfirmed whether moving the clock fixed it: ask for a screenshot.
+- `~/dotfiles` (no dot) is an old Nov 8 manual backup, not this repo. Leave it alone.
