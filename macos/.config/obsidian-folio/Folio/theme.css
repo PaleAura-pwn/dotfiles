@@ -1,0 +1,82 @@
+/* Folio colours for Obsidian on the Mac, where Omarchy can't generate its theme.
+ * Palette from .config/omarchy/themes/folio/colors.toml: bg #0d0d0e · fg #e6e1d5 ·
+ * dim #8b877d · faint #343330 · signal #ff4a2b. Shape and type come from the
+ * folio.css snippet. Dark only. */
+
+.theme-dark {
+  --color-base-00: #0d0d0e;
+  --color-base-05: #0a0a0b;
+  --color-base-10: #111112;
+  --color-base-20: #161615;
+  --color-base-25: #1c1b1a;
+  --color-base-30: #343330;
+  --color-base-35: #3d3c39;
+  --color-base-40: #4a4844;
+  --color-base-50: #5f5c55;
+  --color-base-60: #8b877d;
+  --color-base-70: #a39f95;
+  --color-base-100: #e6e1d5;
+
+  /* the one accent: signal red, #ff4a2b */
+  --accent-h: 9;
+  --accent-s: 100%;
+  --accent-l: 58%;
+
+  /* named colours stay inside the rice: greys, and red for red */
+  --color-red: #ff4a2b;
+  --color-red-rgb: 255, 74, 43;
+  --color-orange: #ff7a62;
+  --color-orange-rgb: 255, 122, 98;
+  --color-yellow: #d9d4c7;
+  --color-yellow-rgb: 217, 212, 199;
+  --color-green: #c9c4b8;
+  --color-green-rgb: 201, 196, 184;
+  --color-cyan: #bdb8ac;
+  --color-cyan-rgb: 189, 184, 172;
+  --color-blue: #a39f95;
+  --color-blue-rgb: 163, 159, 149;
+  --color-purple: #b7b2a6;
+  --color-purple-rgb: 183, 178, 166;
+  --color-pink: #ff7a62;
+  --color-pink-rgb: 255, 122, 98;
+
+  --background-primary: #0d0d0e;
+  --background-primary-alt: #0a0a0b;
+  --background-secondary: #0a0a0b;
+  --background-secondary-alt: #070708;
+  --background-modifier-border: #343330;
+  --background-modifier-hover: #1c1b1a;
+  --background-modifier-active-hover: #1c1b1a;
+  --text-normal: #e6e1d5;
+  --text-muted: #8b877d;
+  --text-faint: #5f5c55;
+  --text-accent: #ff4a2b;
+  --text-accent-hover: #ff7a62;
+  --text-selection: rgba(255, 74, 43, 0.25);
+  --text-highlight-bg: rgba(255, 74, 43, 0.2);
+  --interactive-accent: #ff4a2b;
+  --interactive-accent-hover: #ff7a62;
+  --link-color: #e6e1d5;
+  --link-color-hover: #ff4a2b;
+  --link-unresolved-color: #8b877d;
+  --tag-color: #8b877d;
+  --tag-background: transparent;
+  --code-background: #0a0a0b;
+  --code-normal: #e6e1d5;
+  --code-comment: #8b877d;
+  --code-string: #c9c4b8;
+  --code-keyword: #e6e1d5;
+  --code-function: #e6e1d5;
+  --code-value: #ff4a2b;
+  --code-property: #d9d4c7;
+  --code-tag: #d9d4c7;
+  --code-important: #ff4a2b;
+  --code-operator: #8b877d;
+  --code-punctuation: #8b877d;
+  --graph-node: #8b877d;
+  --graph-node-focused: #ff4a2b;
+  --graph-node-unresolved: #343330;
+  --graph-node-tag: #c9c4b8;
+  --graph-node-attachment: #5f5c55;
+  --graph-line: #343330;
+}

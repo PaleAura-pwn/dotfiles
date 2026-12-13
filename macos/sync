@@ -19,6 +19,12 @@ files=(
     .local/bin/afterglow-open
     .local/bin/home-desk
     .local/bin/vim-desk
+    .local/bin/notes-desk
+    .local/bin/notes-edit
+    .local/bin/obsidian-folio-sync
+    .config/obsidian-folio/folio.css
+    .config/obsidian-folio/Folio/theme.css
+    .config/obsidian-folio/Folio/manifest.json
     .local/bin/fastfetch-window
     .config/starship.toml
     .config/nvim/lua/plugins/tmux-navigator.lua
@@ -26,6 +32,7 @@ files=(
     .config/nvim/lazyvim.json
     .config/nvim/lua/config/options.lua
     .config/nvim/lua/plugins/theme.lua
+    .config/nvim/lua/plugins/obsidian.lua
     .config/nvim/lua/plugins/lualine-transparent.lua
     .config/nvim/lua/plugins/disable-news-alert.lua
     .config/nvim/lua/plugins/snacks-animated-scrolling-off.lua

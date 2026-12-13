@@ -1,0 +1,64 @@
+#!/opt/homebrew/bin/bash
+# notes-desk — tmux window 3 as the notes desk, standing in for Obsidian: yazi on the
+# vault in the left third, Neovim with obsidian.nvim in the rest. Opening a note in
+# yazi sends it to that Neovim (notes-edit). The Obsidian app sees every change.
+#
+# If window 3 is already the notes desk it just goes there, reopening missing panes;
+# any other window 3 is moved to a free number first. Nothing is killed. Both panes
+# drop to a shell in the vault when their program quits.
+set -euo pipefail
+
+tmux=/opt/homebrew/bin/tmux
+desk=3
+vault="$HOME/Documents/Obsidian Vault"
+shell=${SHELL:-/bin/zsh}
+sock=${XDG_STATE_HOME:-$HOME/.local/state}/nvim/notes.sock
+mkdir -p "$(dirname "$sock")"
+
+session=${1:-$("$tmux" display -p '#S' 2>/dev/null || echo main)}
+"$tmux" has-session -t "$session" 2>/dev/null || "$tmux" new-session -d -s "$session"
+w="$session:$desk"
+
+notes_cmd="rm -f '$sock'; /opt/homebrew/bin/nvim --listen '$sock'; exec $shell -l"
+files_cmd="EDITOR=$HOME/.local/bin/notes-edit /opt/homebrew/bin/yazi; exec $shell -l"
+
+pane_with() {
+    "$tmux" list-panes -t "$w" -F '#{pane_id} #{@role}' 2>/dev/null | awk -v r="$1" '$2 == r { print $1; exit }'
+}
+
+free_index() {
+    local i=4
+    while "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$i"; do i=$((i + 1)); done
+    echo "$i"
+}
+
+if "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$desk" \
+    && [[ $("$tmux" show -wqv -t "$w" @notes-desk) != 1 ]]; then
+    "$tmux" move-window -s "$w" -t "$session:$(free_index)"
+fi
+
+if ! "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$desk"; then
+    "$tmux" new-window -d -t "$w" -c "$vault" "$notes_cmd"
+    "$tmux" set -p -t "$w" @role notes
+fi
+"$tmux" set -w -t "$w" @notes-desk 1
+"$tmux" rename-window -t "$w" notes
+
+notes=$(pane_with notes)
+if [[ -z $notes ]]; then
+    notes=$("$tmux" split-window -d -h -t "$(pane_with files)" -c "$vault" -P -F '#{pane_id}' "$notes_cmd")
+    "$tmux" set -p -t "$notes" @role notes
+fi
+
+files=$(pane_with files)
+if [[ -z $files ]]; then
+    files=$("$tmux" split-window -d -b -h -l 33% -t "$notes" -c "$vault" -P -F '#{pane_id}' "$files_cmd")
+    "$tmux" set -p -t "$files" @role files
+fi
+
+# yazi a third, notes the rest.
+width=$("$tmux" display -p -t "$w" '#{window_width}')
+"$tmux" resize-pane -t "$files" -x $(( width / 3 ))
+
+"$tmux" select-window -t "$w"
+"$tmux" select-pane -t "$notes"

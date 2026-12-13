@@ -1,0 +1,11 @@
+#!/bin/sh
+# notes-edit — yazi's editor on the notes desk: open the files in the desk's Neovim
+# (listening on notes.sock) and move to that pane. Without that Neovim, a plain nvim.
+sock=${XDG_STATE_HOME:-$HOME/.local/state}/nvim/notes.sock
+tmux=/opt/homebrew/bin/tmux
+if [ -S "$sock" ] && /opt/homebrew/bin/nvim --server "$sock" --remote "$@" 2>/dev/null; then
+    pane=$("$tmux" list-panes -a -F '#{pane_id} #{@role}' | awk '$2 == "notes" { print $1; exit }')
+    [ -n "$pane" ] && "$tmux" select-pane -t "$pane"
+    exit 0
+fi
+exec /opt/homebrew/bin/nvim "$@"

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# obsidian-folio-sync — give every Obsidian vault the folio look (Mac port of the
+# Omarchy script). From ~/.config/obsidian-folio it installs:
+#  - Folio/ as the vault's colour theme (on Omarchy, Omarchy generates this theme)
+#  - folio.css as a snippet (shape and type, shared with Omarchy)
+# and turns both on in appearance.json. Obsidian only reads appearance.json at start,
+# so this refuses to run while Obsidian is open.
+set -euo pipefail
+
+src=${XDG_CONFIG_HOME:-$HOME/.config}/obsidian-folio
+vaults_json="$HOME/Library/Application Support/obsidian/obsidian.json"
+
+if pgrep -xq Obsidian; then
+    echo "obsidian-folio-sync: quit Obsidian first (it rewrites appearance.json on exit)" >&2
+    exit 1
+fi
+[[ -f $vaults_json ]] || exit 0
+
+python3 -I - "$vaults_json" "$src" <<'PY'
+import json, os, shutil, sys
+vaults_json, src = sys.argv[1:3]
+for vault in json.load(open(vaults_json)).get("vaults", {}).values():
+    cfg = os.path.join(vault.get("path", ""), ".obsidian")
+    if not os.path.isdir(cfg):
+        continue
+    os.makedirs(os.path.join(cfg, "snippets"), exist_ok=True)
+    shutil.copyfile(os.path.join(src, "folio.css"), os.path.join(cfg, "snippets", "folio.css"))
+    shutil.copytree(os.path.join(src, "Folio"), os.path.join(cfg, "themes", "Folio"), dirs_exist_ok=True)
+    path = os.path.join(cfg, "appearance.json")
+    try:
+        app = json.load(open(path))
+    except (OSError, ValueError):
+        app = {}
+    # User font choices override the theme's, so let folio.css pick the type.
+    for key in ("interfaceFontFamily", "textFontFamily", "monospaceFontFamily"):
+        app.pop(key, None)
+    app["cssTheme"] = "Folio"
+    app["theme"] = "obsidian"
+    snips = app.get("enabledCssSnippets", [])
+    if "folio" not in snips:
+        snips.append("folio")
+    app["enabledCssSnippets"] = snips
+    tmp = path + ".tmp"
+    json.dump(app, open(tmp, "w"), indent=2)
+    os.replace(tmp, path)
+    print("folio ->", vault["path"])
+PY
