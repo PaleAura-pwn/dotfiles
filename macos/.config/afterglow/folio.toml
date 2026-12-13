@@ -1,0 +1,32 @@
+# Folio — palette ported from github.com/seg6/dotfiles (common/theme/theme.toml)
+mode = "dark"
+
+accent = "#e6e1d5"
+selection = "#343330"
+muted = "#8b877d"
+
+background = "#0d0d0e"
+dark_background = "#0a0a0b"
+darker_background = "#070708"
+lighter_background = "#1c1b1a"
+
+foreground = "#e6e1d5"
+dark_foreground = "#5f5c55"
+light_foreground = "#c9c4b8"
+bright_foreground = "#ffffff"
+
+red = "#ff4a2b"
+yellow = "#d9d4c7"
+orange = "#ff7a62"
+green = "#c9c4b8"
+cyan = "#bdb8ac"
+blue = "#a39f95"
+magenta = "#b7b2a6"
+brown = "#343330"
+
+bright_red = "#ff7a62"
+bright_yellow = "#f1ede3"
+bright_green = "#e6e1d5"
+bright_cyan = "#e6e1d5"
+bright_blue = "#c9c4b8"
+bright_magenta = "#d9d4c7"
