@@ -1,7 +1,7 @@
 #!/opt/homebrew/bin/bash
 # home-desk — tmux window 1 as the home desk, like Omarchy's home-desk: Afterglow on
-# top and fastfetch below it on the left, a shell on the right, split half and half.
-# fastfetch gets the rows its vine logo needs; Afterglow takes the rest of the column.
+# top and btop below it on the left, a shell on the right, split half and half.
+# (Omarchy has fastfetch under Afterglow; the user wants btop here.)
 #
 # If window 1 is already the home desk it just goes there, reopening missing panes.
 # An Afterglow already running alone in window 1 is kept as the top-left pane; any
@@ -11,12 +11,10 @@ set -euo pipefail
 
 tmux=/opt/homebrew/bin/tmux
 desk=1
-logo=$HOME/.config/fastfetch/logo.txt
-fetch_rows=$(( $(wc -l < "$logo") + 1 ))
 shell=${SHELL:-/bin/zsh}
 
 music_cmd="$HOME/.local/bin/afterglow; exec $shell -l"
-fetch_cmd="$HOME/.local/bin/fastfetch-window; exec $shell -l"
+stats_cmd="/opt/homebrew/bin/btop; exec $shell -l"
 
 # The session to build in: the given one, the attached client's, or main.
 session=${1:-$("$tmux" display -p '#S' 2>/dev/null || echo main)}
@@ -60,10 +58,10 @@ fi
 
 music=$(pane_with music)
 if [[ -z $music ]]; then
-    # Afterglow is gone: reopen it above fastfetch, or as the left column.
-    fetch=$(pane_with fetch)
-    if [[ -n $fetch ]]; then
-        music=$("$tmux" split-window -d -b -v -t "$fetch" -c "$HOME" -P -F '#{pane_id}' "$music_cmd")
+    # Afterglow is gone: reopen it above btop, or as the left column.
+    stats=$(pane_with stats)
+    if [[ -n $stats ]]; then
+        music=$("$tmux" split-window -d -b -v -t "$stats" -c "$HOME" -P -F '#{pane_id}' "$music_cmd")
     else
         music=$("$tmux" split-window -d -b -h -t "$(pane_with term)" -c "$HOME" -P -F '#{pane_id}' "$music_cmd")
     fi
@@ -76,16 +74,17 @@ if [[ -z $term ]]; then
     "$tmux" set -p -t "$term" @role term
 fi
 
-fetch=$(pane_with fetch)
-if [[ -z $fetch ]]; then
-    fetch=$("$tmux" split-window -d -v -l "$fetch_rows" -t "$music" -c "$HOME" -P -F '#{pane_id}' "$fetch_cmd")
-    "$tmux" set -p -t "$fetch" @role fetch
+stats=$(pane_with stats)
+if [[ -z $stats ]]; then
+    stats=$("$tmux" split-window -d -v -l 50% -t "$music" -c "$HOME" -P -F '#{pane_id}' "$stats_cmd")
+    "$tmux" set -p -t "$stats" @role stats
 fi
 
-# Half and half, and fastfetch exactly as tall as its logo.
+# Half and half both ways.
 width=$("$tmux" display -p -t "$w" '#{window_width}')
+height=$("$tmux" display -p -t "$w" '#{window_height}')
 "$tmux" resize-pane -t "$music" -x $(( (width - 1) / 2 ))
-"$tmux" resize-pane -t "$fetch" -y "$fetch_rows"
+"$tmux" resize-pane -t "$stats" -y $(( height / 2 ))
 
 "$tmux" select-window -t "$w"
 "$tmux" select-pane -t "$term"
