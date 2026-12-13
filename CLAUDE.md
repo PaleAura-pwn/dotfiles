@@ -57,7 +57,7 @@ Fonts: Departure Mono (bars), Fantasque Sans Mono + JetBrainsMono Nerd Font (kit
 
 - Top bar layout: the user confirmed it's fine (Dec 13). Don't ask again unless they raise it.
 - **Afterglow scope works (Dec 13):** System Audio Recording is granted to kitty, and `afterglow-tap` delivers real audio.
-- **Afterglow repo:** the macOS scope (`scope.py`, `tools/afterglow-tap/`, README note) is on branch `mac-scope`, pushed, **not merged**. Ask the user before merging into `main`. The clone is checked out on `mac-scope`, and the editable uv install runs from it.
+- **Afterglow repo:** the macOS scope (`scope.py`, `tools/afterglow-tap/`, README note) is on branch `mac-scope`, pushed, **not merged**: the user chose not to merge it (Dec 13). Don't offer again; merge only if they ask. The clone is checked out on `mac-scope`, and the editable uv install runs from it.
 - Afterglow hasn't been run on the Mac by Claude (first run opens a Spotify login). `device_name = "Afan’s MacBook Pro"` is a guess; if it says the device isn't online, ask the user for the Spotify app's device name.
 - Later: port more folio pieces to folio-mac (`Media`/`Lyrics`, `Dial`, `Ask`, `Desktop`); the user parked this on Dec 13.
 - tmux: Claude Code runs in window 2 of session `main`; the user keeps window 1 for something else.
