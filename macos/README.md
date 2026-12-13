@@ -25,7 +25,6 @@ Keys (tmux prefix = `Ctrl+Space`):
 | `prefix z` | zoom pane |
 | `prefix g / e / b / f` | lazygit / yazi / btop / fastfetch popup |
 | `prefix r` | reload tmux config |
-| `Alt+M` | show the hidden macOS menu bar (arrows to browse, Esc to close) |
 
 ## SketchyBar
 
