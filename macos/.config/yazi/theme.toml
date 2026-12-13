@@ -1,0 +1,96 @@
+# folio palette: bg #0d0d0e · fg #e6e1d5 · dim #8b877d · faint #343330 · signal #ff4a2b
+# Monochrome with one red accent, like the bars.
+
+[mgr]
+cwd             = { fg = "#ff4a2b" }
+find_keyword    = { fg = "#ff4a2b", bold = true, underline = true }
+find_position   = { fg = "#ff4a2b", bg = "reset", italic = true }
+symlink_target  = { fg = "#8b877d", italic = true }
+marker_copied   = { fg = "#e6e1d5", bg = "#e6e1d5" }
+marker_cut      = { fg = "#ff4a2b", bg = "#ff4a2b" }
+marker_marked   = { fg = "#8b877d", bg = "#8b877d" }
+marker_selected = { fg = "#ff4a2b", bg = "#ff4a2b" }
+count_copied    = { fg = "#0d0d0e", bg = "#e6e1d5" }
+count_cut       = { fg = "#0d0d0e", bg = "#ff4a2b" }
+count_selected  = { fg = "#0d0d0e", bg = "#ff4a2b" }
+border_symbol   = "│"
+border_style    = { fg = "#343330" }
+
+[tabs]
+active   = { fg = "#e6e1d5", underline = true }
+inactive = { fg = "#8b877d" }
+
+[mode]
+normal_main = { fg = "#0d0d0e", bg = "#e6e1d5", bold = true }
+normal_alt  = { fg = "#e6e1d5", bg = "#343330" }
+select_main = { fg = "#0d0d0e", bg = "#ff4a2b", bold = true }
+select_alt  = { fg = "#ff4a2b", bg = "#343330" }
+unset_main  = { fg = "#0d0d0e", bg = "#ff4a2b", bold = true }
+unset_alt   = { fg = "#ff4a2b", bg = "#343330" }
+
+[indicator]
+parent  = { fg = "#0d0d0e", bg = "#8b877d" }
+current = { fg = "#0d0d0e", bg = "#e6e1d5" }
+preview = { underline = true }
+
+[status]
+overall         = { fg = "#8b877d" }
+perm_sep        = { fg = "#343330" }
+perm_type       = { fg = "#e6e1d5" }
+perm_read       = { fg = "#8b877d" }
+perm_write      = { fg = "#ff4a2b" }
+perm_exec       = { fg = "#e6e1d5" }
+progress_label  = { fg = "#e6e1d5", bold = true }
+progress_normal = { fg = "#e6e1d5", bg = "#343330" }
+progress_error  = { fg = "#ff4a2b", bg = "#343330" }
+
+[which]
+border          = { fg = "#343330" }
+cand            = { fg = "#ff4a2b" }
+rest            = { fg = "#8b877d" }
+desc            = { fg = "#e6e1d5" }
+separator_style = { fg = "#343330" }
+
+[confirm]
+border = { fg = "#343330" }
+title  = { fg = "#e6e1d5" }
+
+[spot]
+border   = { fg = "#343330" }
+title    = { fg = "#e6e1d5" }
+tbl_col  = { fg = "#8b877d" }
+tbl_cell = { fg = "#ff4a2b", reversed = true }
+
+[notify]
+title_info  = { fg = "#e6e1d5" }
+title_warn  = { fg = "#8b877d" }
+title_error = { fg = "#ff4a2b" }
+
+[pick]
+border = { fg = "#343330" }
+active = { fg = "#ff4a2b", bold = true }
+
+[input]
+border = { fg = "#343330" }
+
+[cmp]
+border = { fg = "#343330" }
+
+[tasks]
+border  = { fg = "#343330" }
+hovered = { fg = "#ff4a2b", bold = true }
+
+[help]
+border  = { fg = "#343330" }
+chord   = { fg = "#ff4a2b" }
+hovered = { fg = "#0d0d0e", bg = "#e6e1d5" }
+
+[filetype]
+rules = [
+	{ mime = "**/image/*", fg = "#e6e1d5" },
+	{ mime = "**/{audio,video}/*", fg = "#e6e1d5" },
+	{ url = "*", is = "orphan", fg = "#ff4a2b" },
+	{ url = "*", is = "exec", fg = "#ff4a2b" },
+	{ url = "*/", fg = "#e6e1d5", bold = true },
+	{ url = "*", fg = "#8b877d" },
+]

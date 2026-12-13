@@ -8,3 +8,12 @@ path = "~/.config"
 [[session]]
 name = "home"
 path = "~"
+
+[[session]]
+name = "dotfiles"
+path = "~/.dotfiles"
+
+[[session]]
+name = "notes"
+path = "~/Documents/notes"
+startup_command = "nvim ."

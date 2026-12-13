@@ -22,13 +22,14 @@ Fonts: Departure Mono (bars), Fantasque Sans Mono + JetBrainsMono Nerd Font (kit
 | piece | config | notes |
 |---|---|---|
 | kitty | `.config/kitty/kitty.conf`, `folio-theme.conf` | every window runs `tmux new -A -s main` |
-| tmux | `.config/tmux/tmux.conf` | prefix `Ctrl+Space`; `Ctrl+hjkl` = panes + nvim splits (vim-tmux-navigator); `Alt+1-9` windows; popups: `o` sesh, `g` lazygit, `e` yazi, `b` btop, `f` fastfetch |
+| tmux | `.config/tmux/tmux.conf` | prefix `Ctrl+Space`; `Ctrl+hjkl` = panes + nvim splits (vim-tmux-navigator); `Alt+1-9` windows; popups: `o` sesh, `g` lazygit, `e` yazi, `b` btop, `f` fastfetch, `n` notes (nvim in `~/Documents/notes`), `s` scratch session (same key closes it); `w` window tree, `<`/`>` move window. Right status = `PREFIX` while held (date/time is in the bottom bar). Window names: program, or folder for a shell; Claude Code (process named after its version) shows as `claude`. Plugins via TPM in `~/.config/tmux/plugins` (not tracked: on a new Mac `git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm`, then prefix `I`): resurrect + continuum save every 15 min and auto-restore, Claude restored with `claude --continue`. `allow-passthrough on` for yazi image previews |
 | yabai | `.yabairc` | bsp, gaps 8, `external_bar all:38:30`, signals trigger `sketchybar --trigger window_change` |
 | skhd | `.skhdrc` | `alt` = WM modifier (alt-hjkl focus is taken here, so tmux uses Ctrl) |
 | borders | started from `.yabairc` | |
 | top bar | `.config/sketchybar/sketchybarrc` + `plugins/` | port of folio `TopLine.qml` |
 | bottom bar | `.config/sketchybar/bottomrc` | date + time, bottom-left (folio `BottomLine.qml`) |
 | folio-mac | `.config/folio-mac/` (`main.py`, `qml/`), `.local/bin/folioctl`, `Library/LaunchAgents/com.user.folio-mac.plist` | Quickshell stand-in: PySide6 host running ported folio QML. See below |
+| yazi | `.config/yazi/yazi.toml`, `theme.toml` | folio theme (monochrome + signal red), hidden files shown, size linemode |
 | shell | `~/.zshrc` (not tracked), `.config/starship.toml` | zoxide, starship, eza/bat aliases, `y` = yazi cd |
 
 ### SketchyBar details

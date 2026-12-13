@@ -1,0 +1,11 @@
+# yazi — tmux popup (prefix e) and `y` in the shell
+
+[mgr]
+ratio          = [1, 3, 4]
+show_hidden    = true
+sort_dir_first = true
+linemode       = "size"
+scrolloff      = 8
+
+[preview]
+wrap = "yes"
