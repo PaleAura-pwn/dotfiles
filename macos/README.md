@@ -31,5 +31,5 @@ Keys (tmux prefix = `Ctrl+Space`):
 Port of folio's `TopLine.qml`: focused app + title on the left, desks packed left of the notch
 (current one lit + underlined, named after its most common app or `desk-names.json`), media / volume / clock on the right.
 Departure Mono font: copy `.local/share/fonts/folio/DepartureMono-Regular.otf` to `~/Library/Fonts`.
-Hide the macOS menu bar: `defaults write NSGlobalDomain _HIDE_MENU_BAR -bool true` (or System Settings → Control Center → "Automatically hide and show the menu bar" → Always).
+Hide the macOS menu bar: auto-hide it (`osascript -e 'tell application "System Events" to set autohide menu bar of dock preferences to true'`), and `.yabairc` sets `menubar_opacity 0.0` so it never reveals on hover.
 `brew services start sketchybar`.

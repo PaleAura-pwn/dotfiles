@@ -31,3 +31,5 @@ yabai -m config mouse_drop_action swap
 yabai -m config external_bar all:38:0
 yabai -m signal --add event=window_focused action="sketchybar --trigger window_change"
 yabai -m signal --add event=window_title_changed action="sketchybar --trigger window_change"
+# Native menu bar fully off (invisible + ignores the mouse), so overshooting SketchyBar doesn't reveal it
+yabai -m config menubar_opacity 0.0
