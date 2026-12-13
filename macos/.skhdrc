@@ -1,0 +1,22 @@
+# Open / close
+alt - q : open -na kitty
+alt - c : yabai -m window --close
+
+# Focus (Vim keys)
+alt - h : yabai -m window --focus west
+alt - j : yabai -m window --focus south
+alt - k : yabai -m window --focus north
+alt - l : yabai -m window --focus east
+
+# Swap windows
+shift + alt - h : yabai -m window --swap west
+shift + alt - j : yabai -m window --swap south
+shift + alt - k : yabai -m window --swap north
+shift + alt - l : yabai -m window --swap east
+
+# Layout
+alt - s : yabai -m window --toggle split
+alt - v : yabai -m window --toggle float --grid 4:4:1:1:2:2
+alt - f : yabai -m window --toggle zoom-fullscreen
+alt - e : yabai -m space --balance
+alt - r : yabai -m space --rotate 90

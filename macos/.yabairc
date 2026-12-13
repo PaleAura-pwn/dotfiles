@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+
+# Dwindle-style tiling: each new window splits the focused one
+yabai -m config layout bsp
+yabai -m config window_placement second_child
+
+# Gaps between windows and screen edges
+yabai -m config top_padding    8
+yabai -m config bottom_padding 8
+yabai -m config left_padding   8
+yabai -m config right_padding  8
+yabai -m config window_gap     8
+
+# Apps that should float, not tile
+yabai -m rule --add app="^System Settings$" manage=off
+yabai -m rule --add app="^Calculator$" manage=off
+yabai -m rule --add app="^Finder$" manage=off
+
+# After a window closes or an app quits, focus another window
+yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window >/dev/null 2>&1 || yabai -m window --focus recent || yabai -m window --focus first"
+yabai -m signal --add event=application_terminated action="yabai -m query --windows --window >/dev/null 2>&1 || yabai -m window --focus recent || yabai -m window --focus first"
+borders active_color=0xffa6e3a1 inactive_color=0x00000000 width=5.0 &
+
+# Mouse: alt + drag to move, alt + right-drag to resize, drop on a window to swap
+yabai -m config mouse_modifier alt
+yabai -m config mouse_action1 move
+yabai -m config mouse_action2 resize
+yabai -m config mouse_drop_action swap

@@ -1,0 +1,10 @@
+[default_session]
+startup_command = ""
+
+[[session]]
+name = "config"
+path = "~/.config"
+
+[[session]]
+name = "home"
+path = "~"
