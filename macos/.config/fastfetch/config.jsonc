@@ -1,0 +1,47 @@
+// Folio-style fastfetch: no boxes or icons, dim keys, cream values,
+// one red dot as the accent. Vine logo on the left.
+// Mac port of the Omarchy config: Omarchy-only commands swapped for macOS ones.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo.txt",
+    "color": { "1": "white" },
+    "padding": { "top": 2, "right": 6, "left": 2 }
+  },
+  "display": {
+    "disableLinewrap": true,
+    "separator": "",
+    "key": { "width": 13 },
+    "brightColor": false,
+    "color": { "keys": "90", "output": "default" }
+  },
+  "modules": [
+    "break",
+    "break",
+    { "type": "title", "format": "{#1}{user-name}{#0}{#90}  on  {#0}{host-name}{#31}  ●" },
+    "break",
+    { "type": "custom", "format": "\u001b[90msystem" },
+    { "type": "command", "key": "  os", "text": "echo \"macos $(sw_vers -productVersion)\"" },
+    { "type": "kernel", "key": "  kernel", "format": "darwin {release}" },
+    { "type": "command", "key": "  wm", "text": "echo \"yabai $(yabai --version | sed s/yabai-v//)\"" },
+    // Inside tmux fastfetch sees tmux as the terminal, so ask kitty directly
+    { "type": "command", "key": "  terminal", "text": "echo \"kitty $(kitty --version | cut -d' ' -f2)\"" },
+    { "type": "packages", "key": "  packages", "format": "{all}" },
+    "break",
+    { "type": "custom", "format": "\u001b[90mlook" },
+    { "type": "command", "key": "  theme", "text": "echo folio" },
+    { "type": "command", "key": "  font", "text": "awk '/^font_family/ { $1 = \"\"; sub(/^ +/, \"\"); f = $0 } /^font_size/ { s = $2 + 0 } END { print f, s }' ~/.config/kitty/kitty.conf" },
+    {
+      "type": "command",
+      "key": "  palette",
+      "text": "printf '\\033[37m●\\033[36m●\\033[35m●\\033[34m●\\033[33m●\\033[32m●\\033[90m●\\033[31m●'"
+    },
+    "break",
+    { "type": "custom", "format": "\u001b[90mthis machine" },
+    { "type": "cpu", "key": "  cpu", "format": "{name} · {cores-logical} cores" },
+    { "type": "memory", "key": "  memory", "format": "{used} / {total}" },
+    { "type": "disk", "key": "  disk", "folders": "/System/Volumes/Data", "format": "{size-used} / {size-total}" },
+    { "type": "uptime", "key": "  uptime", "format": "{?days}{days}d {?}{hours}h {minutes}m" }
+  ]
+}
