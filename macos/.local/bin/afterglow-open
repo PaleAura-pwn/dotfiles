@@ -1,0 +1,10 @@
+#!/bin/sh
+# afterglow-open — alt+m (skhd): go to the tmux window running Afterglow, starting it
+# if it isn't running, then bring kitty forward. Like Super+M on Omarchy.
+tmux=/opt/homebrew/bin/tmux
+if "$tmux" has-session 2>/dev/null; then
+    "$tmux" new-window -S -n afterglow "$HOME/.local/bin/afterglow"
+else
+    "$tmux" new-session -d -s main -n afterglow "$HOME/.local/bin/afterglow"
+fi
+open -a kitty

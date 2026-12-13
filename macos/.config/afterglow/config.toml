@@ -1,0 +1,8 @@
+client_id = "5995543912994bbfbc2cb4814369f4a1"
+# On the Mac the sound engine is the Spotify desktop app, opened hidden in the background.
+# Its Connect device is named after the Mac (System Settings > General > Sharing).
+device_name = "Afan’s MacBook Pro"
+engine_command = "open -gja Spotify"
+art_color = "green"
+scope_color = "red"
+title_color = "red"

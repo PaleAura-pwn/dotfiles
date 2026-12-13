@@ -9,6 +9,10 @@ files=(
     .config/sesh/sesh.toml
     .config/yazi/yazi.toml
     .config/yazi/theme.toml
+    .config/btop/btop.conf
+    .config/btop/themes/folio.theme
+    .config/afterglow/config.toml
+    .local/bin/afterglow-open
     .config/starship.toml
     .config/nvim/lua/plugins/tmux-navigator.lua
     .config/nvim/lazy-lock.json

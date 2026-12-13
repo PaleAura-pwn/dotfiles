@@ -14,7 +14,7 @@ Window {
     readonly property var parts: [
         {
             name: "anywhere",
-            rows: [["alt q", "A terminal"], ["alt c", "Close the window"], ["alt h j k l", "Look west, south, north, east"], ["alt shift h j k l", "Trade places that way"], ["alt f", "Fill the screen"], ["alt v", "Float it, in the middle"], ["alt s", "Turn the split"], ["alt r", "Turn the desk a quarter"], ["alt e", "Even the desk out"], ["ctrl 1 – 9", "Go to that desk"], ["alt drag", "Move a window; right drag to resize"], ["alt /", "This sheet"]]
+            rows: [["alt q", "A terminal"], ["alt c", "Close the window"], ["alt h j k l", "Look west, south, north, east"], ["alt shift h j k l", "Trade places that way"], ["alt m", "Afterglow"], ["alt f", "Fill the screen"], ["alt v", "Float it, in the middle"], ["alt s", "Turn the split"], ["alt r", "Turn the desk a quarter"], ["alt e", "Even the desk out"], ["ctrl 1 – 9", "Go to that desk"], ["alt drag", "Move a window; right drag to resize"], ["alt /", "This sheet"]]
         },
         {
             name: "the terminal",
