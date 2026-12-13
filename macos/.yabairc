@@ -19,7 +19,8 @@ yabai -m rule --add app="^Finder$" manage=off
 # After a window closes or an app quits, focus another window
 yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window >/dev/null 2>&1 || yabai -m window --focus recent || yabai -m window --focus first"
 yabai -m signal --add event=application_terminated action="yabai -m query --windows --window >/dev/null 2>&1 || yabai -m window --focus recent || yabai -m window --focus first"
-borders active_color=0xffa6e3a1 inactive_color=0x00000000 width=2.0 style=square &
+# folio: focused = accent #e6e1d5 (as on Omarchy), others = faint #343330 like tmux pane borders
+borders active_color=0xffe6e1d5 inactive_color=0xff343330 width=2.0 style=square hidpi=on &
 
 # Mouse: alt + drag to move, alt + right-drag to resize, drop on a window to swap
 yabai -m config mouse_modifier alt
