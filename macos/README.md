@@ -7,7 +7,7 @@ Install:
 
 ```sh
 brew install --cask kitty font-fantasque-sans-mono font-jetbrains-mono-nerd-font
-brew install tmux sesh zoxide yazi btop starship eza bat fzf lazygit fastfetch yabai skhd felixkratz/formulae/borders
+brew install tmux sesh zoxide yazi btop starship eza bat fzf lazygit fastfetch yabai skhd felixkratz/formulae/borders felixkratz/formulae/sketchybar media-control
 ```
 
 Copy everything in `macos/` into `~` (same paths). `./macos/sync` copies live → repo.
@@ -25,3 +25,11 @@ Keys (tmux prefix = `Ctrl+Space`):
 | `prefix z` | zoom pane |
 | `prefix g / e / b / f` | lazygit / yazi / btop / fastfetch popup |
 | `prefix r` | reload tmux config |
+
+## SketchyBar
+
+Port of folio's `TopLine.qml`: focused app + title on the left, desks packed left of the notch
+(current one lit + underlined, named after its most common app or `desk-names.json`), media / volume / clock on the right.
+Departure Mono font: copy `.local/share/fonts/folio/DepartureMono-Regular.otf` to `~/Library/Fonts`.
+Set System Settings → Control Center → "Automatically hide and show the menu bar" → Always.
+`brew services start sketchybar`.

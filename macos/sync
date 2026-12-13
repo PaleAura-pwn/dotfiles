@@ -9,6 +9,15 @@ files=(
     .config/sesh/sesh.toml
     .config/starship.toml
     .config/nvim/lua/plugins/tmux-navigator.lua
+    .config/sketchybar/sketchybarrc
+    .config/sketchybar/colors.sh
+    .config/sketchybar/desk-names.json
+    .config/sketchybar/plugins/who.sh
+    .config/sketchybar/plugins/desks.sh
+    .config/sketchybar/plugins/desk_click.sh
+    .config/sketchybar/plugins/clock.sh
+    .config/sketchybar/plugins/volume.sh
+    .config/sketchybar/plugins/media.sh
     .yabairc
     .skhdrc
 )

@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# folio top line, ported from quickshell/folio/TopLine.qml
+CONFIG_DIR="$HOME/.config/sketchybar"
+PLUGINS="$CONFIG_DIR/plugins"
+source "$CONFIG_DIR/colors.sh"
+
+# Transparent strip over the wallpaper, like folio. Height matches the notch.
+sketchybar --bar height=38 \
+                 color=$TRANSPARENT \
+                 position=top \
+                 sticky=on \
+                 padding_left=36 \
+                 padding_right=36 \
+                 notch_width=200 \
+                 display=main \
+                 topmost=window
+
+sketchybar --default updates=when_shown \
+                     icon.drawing=off \
+                     label.font="$FONT:Regular:13.0" \
+                     label.color=$FG \
+                     label.padding_left=0 \
+                     label.padding_right=0 \
+                     padding_left=0 \
+                     padding_right=0
+
+sketchybar --add event window_change
+
+# ── left: focused app + window title ───────────────────────
+sketchybar --add item who left \
+           --set who script="$PLUGINS/who.sh" padding_right=14 \
+           --subscribe who front_app_switched window_change \
+           --add item who_title left \
+           --set who_title label.color=$DIM label.max_chars=40 scroll_texts=off
+
+# ── desks, packed left of the notch (folio's notch-aware layout) ──
+for i in $(seq 1 9); do
+  sketchybar --add item desk.$i q \
+             --set desk.$i drawing=off \
+                           padding_left=19 padding_right=19 \
+                           icon.drawing=on icon="$i" \
+                           icon.font="$FONT:Regular:10.0" \
+                           icon.color=$DIM icon.padding_right=6 icon.padding_left=0 \
+                           icon.y_offset=1 \
+                           label.color=$DIM \
+                           background.drawing=off \
+                           background.color=$FG \
+                           background.height=1 \
+                           background.corner_radius=0 \
+                           background.y_offset=-10 \
+                           click_script="$PLUGINS/desk_click.sh $i"
+done
+sketchybar --add item desks q \
+           --set desks drawing=off updates=on script="$PLUGINS/desks.sh" \
+           --subscribe desks space_change space_windows_change front_app_switched window_change display_change
+
+# ── right (added right-to-left): clock, volume, media ──────
+sketchybar --add item clock right \
+           --set clock update_freq=1 script="$PLUGINS/clock.sh" padding_left=26 \
+           --add item volume right \
+           --set volume script="$PLUGINS/volume.sh" padding_left=26 \
+           --subscribe volume volume_change mouse.clicked mouse.scrolled \
+           --add item media.title right \
+           --set media.title label.max_chars=36 scroll_texts=off \
+                 script="$PLUGINS/media.sh" update_freq=3 \
+           --subscribe media.title mouse.clicked \
+           --add item media.dot right \
+           --set media.dot label="●" label.font="$FONT:Regular:11.0" padding_left=10 padding_right=10 \
+           --add item media.word right \
+           --set media.word label.color=$DIM
+
+sketchybar --update
