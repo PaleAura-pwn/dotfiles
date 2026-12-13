@@ -18,7 +18,7 @@ Window {
         },
         {
             name: "the terminal",
-            rows: [["ctrl h j k l", "The next pane, or nvim split"], ["alt 1 – 9", "That tmux window"], ["ctrl space", "Then any key on the right"]]
+            rows: [["ctrl h j k l", "The next pane, or nvim split"], ["alt 1 – 9", "That tmux window, made if it isn't there"], ["ctrl space", "Then any key on the right"]]
         },
         {
             name: "after ctrl space",
