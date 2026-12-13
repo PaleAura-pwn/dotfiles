@@ -31,13 +31,13 @@ sketchybar --add item who left \
            --set who script="$PLUGINS/who.sh" padding_right=14 \
            --subscribe who front_app_switched window_change \
            --add item who_title left \
-           --set who_title label.color=$DIM label.max_chars=40 scroll_texts=off
+           --set who_title label.color=$DIM label.max_chars=26 scroll_texts=off
 
 # ── desks, packed left of the notch (folio's notch-aware layout) ──
 for i in $(seq 9 -1 1); do   # q side lays out right-to-left
   sketchybar --add item desk.$i q \
              --set desk.$i drawing=off \
-                           padding_left=19 padding_right=19 \
+                           padding_left=16 padding_right=16 \
                            icon.drawing=on icon="$i" \
                            icon.font="$FONT:Regular:10.0" \
                            icon.color=$DIM icon.padding_right=6 icon.padding_left=0 \
@@ -56,12 +56,12 @@ sketchybar --add item desks q \
 
 # ── right (added right-to-left): clock, volume, media ──────
 sketchybar --add item clock right \
-           --set clock update_freq=1 script="$PLUGINS/clock.sh" padding_left=26 \
+           --set clock update_freq=10 script="$PLUGINS/clock.sh" padding_left=26 \
            --add item volume right \
            --set volume script="$PLUGINS/volume.sh" padding_left=26 \
            --subscribe volume volume_change mouse.clicked mouse.scrolled \
            --add item media.title right \
-           --set media.title label.max_chars=36 scroll_texts=off \
+           --set media.title label.max_chars=24 scroll_texts=off \
                  script="$PLUGINS/media.sh" update_freq=3 \
            --subscribe media.title mouse.clicked \
            --add item media.dot right \

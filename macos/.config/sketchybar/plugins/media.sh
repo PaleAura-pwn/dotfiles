@@ -16,6 +16,6 @@ if [ -z "$title" ]; then
   exit 0
 fi
 if [ "$(jq -r '.playing' <<<"$info")" = "true" ]; then w=PLAYING; dot="●"; else w=PAUSED; dot="○"; fi
-sketchybar --set media.word drawing=on label="$w" \
-           --set media.dot drawing=on label="$dot" \
+sketchybar --set media.word drawing=off \
+           --set media.dot drawing=on label="$dot" padding_left=0 \
            --set media.title drawing=on label="$(tr '[:lower:]' '[:upper:]' <<<"$title")"

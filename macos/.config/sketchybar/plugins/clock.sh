@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-# folio BottomLine: "ddd d MMM" dim, "HH:mm:ss" lit
-sketchybar --set "$NAME" label="$(date '+%a %-d %b' | tr '[:lower:]' '[:upper:]')  $(date '+%H:%M:%S')"
+# folio BottomLine: "ddd d MMM" dim, HH:mm
+sketchybar --set "$NAME" label="$(date "+%a %-d %b  %H:%M" | tr "[:lower:]" "[:upper:]")"

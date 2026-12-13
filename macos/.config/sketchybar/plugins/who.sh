@@ -8,4 +8,4 @@ title=$(jq -r '.title // empty' <<<"$win")
 bare() { tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9'; }
 [ "$(bare <<<"$title")" = "$(bare <<<"$app")" ] && title=""
 sketchybar --set who label="$(up <<<"$app")" \
-           --set who_title label="$(up <<<"$title")" drawing=$([ -n "$title" ] && echo on || echo off)
+           --set who_title label="$(up <<<"$title")"
