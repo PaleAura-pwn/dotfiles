@@ -1,0 +1,63 @@
+#!/opt/homebrew/bin/bash
+# java-desk — tmux window 5 for Java practice: Neovim on the left, a shell on the right
+# that runs the code. In Neovim, Ctrl+B saves and runs the file in that shell, and
+# Ctrl+Shift+B resets the file to a boilerplate class (see nvim after/ftplugin/java.lua).
+#
+# If window 5 is already the java desk it just goes there, reopening missing panes;
+# any other window 5 is moved to a free number first. Nothing is killed.
+set -euo pipefail
+
+tmux=/opt/homebrew/bin/tmux
+desk=5
+dir=${2:-$HOME/Projects/java-practice}
+file=Practice.java
+shell=${SHELL:-/bin/zsh}
+
+session=${1:-$("$tmux" display -p '#S' 2>/dev/null || echo main)}
+"$tmux" has-session -t "$session" 2>/dev/null || "$tmux" new-session -d -s "$session"
+w="$session:$desk"
+
+mkdir -p "$dir"
+editor_cmd="/opt/homebrew/bin/nvim $file; exec $shell -l"
+
+pane_with() {
+    "$tmux" list-panes -t "$w" -F '#{pane_id} #{@role}' 2>/dev/null | awk -v r="$1" '$2 == r { print $1; exit }'
+}
+
+free_index() {
+    local i=$((desk + 1))
+    while "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$i"; do i=$((i + 1)); done
+    echo "$i"
+}
+
+if "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$desk" \
+    && [[ $("$tmux" show -wqv -t "$w" @java-desk) != 1 ]]; then
+    "$tmux" move-window -s "$w" -t "$session:$(free_index)"
+fi
+
+if ! "$tmux" list-windows -t "$session" -F '#I' | grep -qx "$desk"; then
+    "$tmux" new-window -d -t "$w" -c "$dir" "$editor_cmd"
+    "$tmux" set -p -t "$w" @role editor
+fi
+"$tmux" set -w -t "$w" @java-desk 1
+"$tmux" set -w -t "$w" automatic-rename off
+"$tmux" rename-window -t "$w" java
+
+editor=$(pane_with editor)
+if [[ -z $editor ]]; then
+    editor=$("$tmux" split-window -d -b -h -t "$(pane_with run)" -c "$dir" -P -F '#{pane_id}' "$editor_cmd")
+    "$tmux" set -p -t "$editor" @role editor
+fi
+
+run=$(pane_with run)
+if [[ -z $run ]]; then
+    run=$("$tmux" split-window -d -h -t "$editor" -c "$dir" -P -F '#{pane_id}' "$shell -l")
+    "$tmux" set -p -t "$run" @role run
+fi
+
+# Code 60%, output 40%.
+width=$("$tmux" display -p -t "$w" '#{window_width}')
+"$tmux" resize-pane -t "$run" -x $(( width * 2 / 5 ))
+
+"$tmux" select-window -t "$w"
+"$tmux" select-pane -t "$editor"

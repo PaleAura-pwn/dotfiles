@@ -21,6 +21,7 @@ files=(
     .local/bin/vim-desk
     .local/bin/notes-desk
     .local/bin/notes-edit
+    .local/bin/java-desk
     .local/bin/obsidian-folio-sync
     .local/bin/folio-wallpaper
     .config/obsidian-folio/folio.css
@@ -40,6 +41,8 @@ files=(
     .config/nvim/lua/plugins/dashboard-blackhole.lua
     .config/nvim/plugin/after/transparency.lua
     .config/nvim/plugin/after/green-art.lua
+    .config/nvim/lua/plugins/java.lua
+    .config/nvim/after/ftplugin/java.lua
     .config/sketchybar/sketchybarrc
     .config/sketchybar/colors.sh
     .config/sketchybar/desk-names.json
