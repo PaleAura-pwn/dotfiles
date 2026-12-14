@@ -9,3 +9,10 @@ scrolloff      = 8
 
 [preview]
 wrap = "yes"
+
+# PDFs open in the terminal with tdf (~/.local/bin/pdf); the preview column uses poppler
+[opener]
+pdf = [{ run = '~/.local/bin/pdf "$@"', block = true, desc = "Read in the terminal (tdf)" }]
+
+[open]
+prepend_rules = [{ mime = "application/pdf", use = [ "pdf", "open" ] }]

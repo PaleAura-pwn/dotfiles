@@ -1,0 +1,6 @@
+#!/bin/sh
+# pdf — read a PDF in the terminal with tdf, in folio colours: page white becomes the
+# bg #0d0d0e and black text becomes fg #e6e1d5. yazi opens PDFs with this.
+# `pdf -l file.pdf` keeps the paper look (black on white) for scans and diagrams.
+if [ "$1" = "-l" ]; then shift; exec /opt/homebrew/bin/tdf "$@"; fi
+exec /opt/homebrew/bin/tdf -w 0d0d0e -b e6e1d5 "$@"
