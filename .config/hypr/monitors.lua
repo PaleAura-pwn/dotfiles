@@ -35,3 +35,5 @@
 
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only).
 -- hl.config({ misc = { vrr = 0 } })
+
+hl.monitor({ output = "desc:LG Electronics LG FHD 406TOFJ16147", mode = "1920x1080@100", position = "auto", scale = 1 })
