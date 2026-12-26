@@ -12,7 +12,7 @@ o.exec_on_start("$HOME/.local/bin/open-desks --login")
 
 -- RGB: load the OpenRGB profile "folio" (GPU, MSI headers incl. the Darkflash fans on JRGB, NZXT case
 -- lights; all #FF3300). Controllers don't keep colours across a reboot. The short wait lets USB/I2C settle.
-o.exec_on_start("sh -c 'sleep 5; openrgb --profile folio'")
+o.exec_on_start("sh -c 'sleep 5; exec $HOME/.local/bin/folio-rgb'")
 
 -- Pump LCD (darkFlash DN240S): it has no storage, so keep streaming the newest file in ~/Pictures/lcd/.
 o.exec_on_start("$HOME/.local/bin/darkflash-lcd")

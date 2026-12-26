@@ -1,0 +1,54 @@
+#!/usr/bin/python3 -I
+import fcntl
+import glob
+import subprocess
+import sys
+import time
+
+COLOR = "FF3300"
+ZONES = (1, 74, 134)
+
+
+def run(*args):
+    try:
+        subprocess.run(["openrgb", *args], timeout=60)
+    except subprocess.TimeoutExpired:
+        print("openrgb timed out", file=sys.stderr)
+
+
+def board():
+    for path in glob.glob("/sys/class/hidraw/*"):
+        with open(path + "/device/uevent") as f:
+            if "00000DB0:00000076" in f.read():
+                return "/dev/" + path.rsplit("/", 1)[1]
+    return None
+
+
+def correct():
+    path = board()
+    if path is None:
+        return False
+    data = bytearray(185)
+    data[0] = 0x52
+    try:
+        with open(path, "r+b", buffering=0) as f:
+            fcntl.ioctl(f, (3 << 30) | (185 << 16) | (ord("H") << 8) | 7, data)
+    except OSError as e:
+        print(e, file=sys.stderr)
+        return False
+    want = bytes.fromhex(COLOR)
+    return all(
+        data[z] == 1 and data[z + 1:z + 4] == want and data[z + 8] & 0x80
+        for z in ZONES
+    )
+
+
+run("--profile", "folio")
+for attempt in range(9):
+    time.sleep(1)
+    if correct():
+        print(f"fans set, {attempt} resends")
+        sys.exit(0)
+    if attempt < 8:
+        run("--noautoconnect", "--device", "1", "--mode", "static", "--color", COLOR)
+sys.exit("board never confirmed the fan colour")
