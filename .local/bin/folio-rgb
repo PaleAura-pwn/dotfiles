@@ -5,7 +5,7 @@ import subprocess
 import sys
 import time
 
-COLOR = "FF3300"
+COLOR = "1A0200"
 ZONES = (1, 74, 134)
 
 
